@@ -1,0 +1,41 @@
+# GetAllOleObjects
+
+Returns all OLE objects from the current sheet.
+
+## Syntax
+
+```javascript
+expression.GetAllOleObjects();
+```
+
+`expression` - A variable that represents a [ApiWorksheet](../ApiWorksheet.md) class.
+
+## Parameters
+
+This method doesn't have any parameters.
+
+## Returns
+
+[ApiOleObject](../../ApiOleObject/ApiOleObject.md)[]
+
+## Example
+
+Get all OLE objects from the sheet in a spreadsheet.
+
+```javascript editor-xlsx
+// How to get all OLE objects images in a spreadsheet.
+
+// Get all OLE objects as an array in a spreadsheet.
+
+let worksheet = Api.GetActiveSheet();
+worksheet.AddOleObject(
+	'https://static.onlyoffice.com/assets/docs/samples/img/onlyoffice_logo.png',
+	150 * 36000, 150 * 36000,
+	'https://youtu.be/SKGz4pmnpgY',
+	'asc.{38E022EA-AD92-45FC-B22B-49DF39746DB4}',
+	0, 2 * 36000, 4, 3 * 36000
+);
+let oleObjects = worksheet.GetAllOleObjects();
+let appId = oleObjects[0].GetApplicationId();
+worksheet.GetRange('A1').SetValue('The application ID for the current OLE object: ' + appId);
+```

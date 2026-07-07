@@ -1,0 +1,36 @@
+# GetSpacing
+
+从当前文本属性获取文本间距，以磅的二十分之一为单位。
+
+继承自 [ApiTextPr.GetSpacing](../../ApiTextPr/Methods/GetSpacing.md)。
+
+## 示例
+
+获取当前表单间距值。
+
+```javascript editor-docx
+// How to find out th text spacing in a document.
+
+// Get the property of the text that shows the size of spacing in a document.
+
+let doc = Api.GetDocument();
+let myNewRunStyle = doc.CreateStyle("My New Run Style", "run");
+let textPr = myNewRunStyle.GetTextPr();
+textPr.SetCaps(true);
+textPr.SetFontFamily("Calibri Light");
+let paragraph = doc.GetElement(0);
+let run = Api.CreateRun();
+run.AddText("This is just a sample text. ");
+run.AddText("The text properties are changed and the style is added to the paragraph. ");
+paragraph.AddElement(run);
+run = Api.CreateRun();
+run.SetStyle(myNewRunStyle);
+run.AddText("This is a text run with its own style.");
+textPr = run.GetTextPr();
+textPr.SetSpacing(80);
+paragraph.AddElement(run);
+paragraph = Api.CreateParagraph();
+let spacing = textPr.GetSpacing();
+paragraph.AddText("Text spacing: " + spacing);
+doc.Push(paragraph);
+```

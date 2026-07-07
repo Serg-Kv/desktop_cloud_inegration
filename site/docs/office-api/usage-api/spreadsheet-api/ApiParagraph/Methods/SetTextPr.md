@@ -1,0 +1,55 @@
+# SetTextPr
+
+Sets the paragraph text properties.
+
+## Syntax
+
+```javascript
+expression.SetTextPr(oTextPr);
+```
+
+`expression` - A variable that represents a [ApiParagraph](../ApiParagraph.md) class.
+
+## Parameters
+
+| **Name** | **Required/Optional** | **Data type** | **Default** | **Description** |
+| ------------- | ------------- | ------------- | ------------- | ------------- |
+| oTextPr | Required | [ApiTextPr](../../ApiTextPr/ApiTextPr.md) |  | The paragraph text properties. |
+
+## Returns
+
+boolean
+
+## Example
+
+Apply text properties to all text in a paragraph inside a shape in a spreadsheet.
+
+```javascript editor-xlsx
+// How can I set text pr using a paragraph in a spreadsheet?
+
+// Set text pr for a paragraph in a spreadsheet.
+
+const worksheet = Api.GetActiveSheet();
+const fill = Api.CreateSolidFill(Api.RGB(110, 140, 130));
+const stroke = Api.CreateStroke(0, Api.CreateNoFill());
+const shape = worksheet.AddShape(
+	'roundRect',
+	Api.MillimetersToEmus(70), Api.MillimetersToEmus(30),
+	fill, stroke,
+	0, 0, 2, 0
+);
+
+const content = shape.GetContent();
+const paragraph = content.GetElement(0);
+paragraph.AddText('This text has custom text properties applied.');
+
+const textPr = Api.CreateTextPr();
+textPr.SetBold(true);
+textPr.SetItalic(true);
+textPr.SetFontSize(32);
+paragraph.SetTextPr(textPr);
+
+const paragraph2 = Api.CreateParagraph();
+paragraph2.AddText('This text has default properties.');
+content.Push(paragraph2);
+```

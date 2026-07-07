@@ -1,0 +1,34 @@
+# GetFreezePanesType
+
+Returns the freeze panes type.
+
+## Syntax
+
+```javascript
+expression.GetFreezePanesType();
+```
+
+`expression` - A variable that represents a [Api](../Api.md) class.
+
+## Parameters
+
+This method doesn't have any parameters.
+
+## Returns
+
+[FreezePaneType](../../Enumeration/FreezePaneType.md)
+
+## Example
+
+Freeze first column and get pastes a freezed type into the table in a spreadsheet.
+
+```javascript editor-xlsx
+// How to freeze a column in a worksheet.
+
+// Freeze worksheet column and show its name in a cell.
+
+Api.SetFreezePanesType('column');
+let worksheet = Api.GetActiveSheet();
+worksheet.GetRange("A1").SetValue("Type: ");
+worksheet.GetRange("B1").SetValue(Api.GetFreezePanesType());
+```

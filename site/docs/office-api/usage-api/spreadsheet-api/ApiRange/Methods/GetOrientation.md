@@ -1,0 +1,37 @@
+# GetOrientation
+
+Returns the current range angle.
+
+## Syntax
+
+```javascript
+expression.GetOrientation();
+```
+
+`expression` - A variable that represents a [ApiRange](../ApiRange.md) class.
+
+## Parameters
+
+This method doesn't have any parameters.
+
+## Returns
+
+[Angle](../../Enumeration/Angle.md)
+
+## Example
+
+Get the range angle in a spreadsheet.
+
+```javascript editor-xlsx
+// How to find out cell orientation of a range.
+
+// Get a range, get its orientation (upward, downward, etc.) and show it in the worksheet.
+
+let worksheet = Api.GetActiveSheet();
+worksheet.GetRange("A1").SetValue("1");
+worksheet.GetRange("B1").SetValue("2");
+let range = worksheet.GetRange("A1:B1");
+range.SetOrientation("xlUpward");
+let orientation = range.GetOrientation();
+worksheet.GetRange("A3").SetValue("Orientation: " + orientation);
+```

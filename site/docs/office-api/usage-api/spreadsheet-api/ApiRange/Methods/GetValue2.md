@@ -1,0 +1,36 @@
+# GetValue2
+
+Returns the Value2 property (value without format) of the specified range.
+
+## Syntax
+
+```javascript
+expression.GetValue2();
+```
+
+`expression` - A variable that represents a [ApiRange](../ApiRange.md) class.
+
+## Parameters
+
+This method doesn't have any parameters.
+
+## Returns
+
+string \| string[][]
+
+## Example
+
+Get the value without format of the specified range in a spreadsheet.
+
+```javascript editor-xlsx
+// How to get a cell raw value.
+
+// Get a range, get its raw value without format and show it in the worksheet.
+
+let worksheet = Api.GetActiveSheet();
+let format = Api.Format("123456", "$#,##0");
+let range = worksheet.GetRange("A1");
+range.SetValue(format);
+let value2 = range.GetValue2();
+worksheet.GetRange("A3").SetValue("Value of the cell A1 without format: " + value2);
+```

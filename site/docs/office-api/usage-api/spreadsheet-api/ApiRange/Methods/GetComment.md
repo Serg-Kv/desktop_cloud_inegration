@@ -1,0 +1,35 @@
+# GetComment
+
+Returns the ApiComment object of the current range.
+
+## Syntax
+
+```javascript
+expression.GetComment();
+```
+
+`expression` - A variable that represents a [ApiRange](../ApiRange.md) class.
+
+## Parameters
+
+This method doesn't have any parameters.
+
+## Returns
+
+[ApiComment](../../ApiComment/ApiComment.md) \| null
+
+## Example
+
+Get the comment object of the range in a spreadsheet.
+
+```javascript editor-xlsx
+// How to get a range comment in a spreadsheet.
+
+// Get a range, get its comment and show its text in the worksheet.
+
+let worksheet = Api.GetActiveSheet();
+let range = worksheet.GetRange("A1");
+range.SetValue("1");
+range.AddComment("This is just a number.");
+worksheet.GetRange("A3").SetValue("Comment: " + range.GetComment().GetText());
+```

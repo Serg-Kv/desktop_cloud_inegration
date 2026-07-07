@@ -1,0 +1,42 @@
+# GetClassType
+
+Returns a type of the ApiUniColor class.
+
+## Syntax
+
+```javascript
+expression.GetClassType();
+```
+
+`expression` - A variable that represents a [ApiUniColor](../ApiUniColor.md) class.
+
+## Parameters
+
+This method doesn't have any parameters.
+
+## Returns
+
+"uniColor"
+
+## Example
+
+Check the class type returned by a uni color in a spreadsheet.
+
+```javascript editor-xlsx
+// How do I check what type a uni color object is in a spreadsheet?
+
+// Retrieve and output the class type string for a uni color in a spreadsheet.
+
+const worksheet = Api.GetActiveSheet();
+const presetColor = Api.CreatePresetColor("peachPuff");
+const gs1 = Api.CreateGradientStop(presetColor, 0);
+const gs2 = Api.CreateGradientStop(Api.RGB(255, 111, 61), 100000);
+const fill = Api.CreateLinearGradientFill([gs1, gs2], 5400000);
+const stroke = Api.CreateStroke(0, Api.CreateNoFill());
+worksheet.AddShape("flowChartOnlineStorage", 60 * 36000, 35 * 36000, fill, stroke, 0, 2 * 36000, 1, 3 * 36000);
+const classType = presetColor.GetClassType();
+worksheet.SetColumnWidth(0, 15);
+worksheet.SetColumnWidth(1, 10);
+worksheet.GetRange("A1").SetValue("Class Type = ");
+worksheet.GetRange("B1").SetValue(classType);
+```

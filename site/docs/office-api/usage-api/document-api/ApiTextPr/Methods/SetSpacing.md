@@ -1,0 +1,37 @@
+# SetSpacing
+
+Sets the text spacing measured in twentieths of a point.
+
+## Syntax
+
+```javascript
+expression.SetSpacing(nSpacing);
+```
+
+`expression` - A variable that represents a [ApiTextPr](../ApiTextPr.md) class.
+
+## Parameters
+
+| **Name** | **Required/Optional** | **Data type** | **Default** | **Description** |
+| ------------- | ------------- | ------------- | ------------- | ------------- |
+| nSpacing | Required | [twips](../../Enumeration/twips.md) |  | The value of the text spacing measured in twentieths of a point (1/1440 of an inch). |
+
+## Returns
+
+[ApiTextPr](../../ApiTextPr/ApiTextPr.md)
+
+## Example
+
+Set the text spacing measured in twentieths of a point in a document.
+
+```javascript editor-docx
+// How to set the text spacing size in a document.
+
+// Create a text run object, update its spacing in a document.
+
+let doc = Api.GetDocument();
+let textPr = doc.GetDefaultTextPr();
+textPr.SetSpacing(80);
+let paragraph = doc.GetElement(0);
+paragraph.AddText("A sample text with the spacing set to 4 points (80 twentieths of a point).");
+```

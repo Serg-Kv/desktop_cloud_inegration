@@ -1,0 +1,36 @@
+# SetFontSize
+
+Sets the font size to the characters of the current cell range.
+
+## Syntax
+
+```javascript
+expression.SetFontSize(nSize);
+```
+
+`expression` - A variable that represents a [ApiRange](../ApiRange.md) class.
+
+## Parameters
+
+| **Name** | **Required/Optional** | **Data type** | **Default** | **Description** |
+| ------------- | ------------- | ------------- | ------------- | ------------- |
+| nSize | Required | number |  | The font size value measured in points. |
+
+## Returns
+
+This method doesn't return any data.
+
+## Example
+
+Set the font size to the characters of the cell range.
+
+```javascript editor-xlsx
+// How to resize a cell font size.
+
+// Get a range and set its font size in a spreadsheet.
+
+let worksheet = Api.GetActiveSheet();
+worksheet.GetRange("A2").SetValue("2");
+let range = worksheet.GetRange("A1:D5");
+range.SetFontSize(20);
+```

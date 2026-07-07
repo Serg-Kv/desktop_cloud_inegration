@@ -1,0 +1,47 @@
+# GetClassType
+
+返回 ApiMaster 类的类型。
+
+## 语法
+
+```javascript
+expression.GetClassType();
+```
+
+`expression` - 表示 [ApiMaster](../ApiMaster.md) 类的变量。
+
+## 参数
+
+此方法没有任何参数。
+
+## 返回值
+
+"master"
+
+## 示例
+
+获取演示文稿中幻灯片母版的类类型。
+
+```javascript editor-pptx
+// How to identify the class type of a slide master?
+
+// Obtain the class type identifier of a slide master object.
+
+const presentation = Api.GetPresentation();
+const slide = presentation.GetSlideByIndex(0);
+slide.RemoveAllObjects();
+
+const master = presentation.GetMaster(0);
+const classType = master.GetClassType();
+
+const fill = Api.CreateSolidFill(Api.RGB(255, 111, 61));
+const stroke = Api.CreateStroke(0, Api.CreateNoFill());
+const shape = Api.CreateShape("flowChartMagneticTape", 300 * 36000, 130 * 36000, fill, stroke);
+shape.SetPosition(608400, 1267200);
+shape.SetSize(300 * 36000, 130 * 36000);
+const docContent = shape.GetDocContent();
+const paragraph = docContent.GetElement(0);
+paragraph.SetJc("left");
+paragraph.AddText("Class type = " + classType);
+slide.AddObject(shape);
+```

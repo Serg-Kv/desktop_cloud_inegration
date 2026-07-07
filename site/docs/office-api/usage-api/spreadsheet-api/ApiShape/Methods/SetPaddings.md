@@ -1,0 +1,48 @@
+# SetPaddings
+
+Sets the text paddings to the current shape.
+
+## Syntax
+
+```javascript
+expression.SetPaddings(nLeft, nTop, nRight, nBottom);
+```
+
+`expression` - A variable that represents a [ApiShape](../ApiShape.md) class.
+
+## Parameters
+
+| **Name** | **Required/Optional** | **Data type** | **Default** | **Description** |
+| ------------- | ------------- | ------------- | ------------- | ------------- |
+| nLeft | Required | [EMU](../../Enumeration/EMU.md) |  | Left padding. |
+| nTop | Required | [EMU](../../Enumeration/EMU.md) |  | Top padding. |
+| nRight | Required | [EMU](../../Enumeration/EMU.md) |  | Right padding. |
+| nBottom | Required | [EMU](../../Enumeration/EMU.md) |  | Bottom padding. |
+
+## Returns
+
+boolean
+
+## Example
+
+Set the text paddings to the current shape in a spreadsheet.
+
+```javascript editor-xlsx
+// How to update paddings of the drawing in a spreadsheet.
+
+// Create a shape and set its paddings in a spreadsheet.
+
+let worksheet = Api.GetActiveSheet();
+let fill = Api.CreateSolidFill(Api.RGB(255, 111, 61));
+let stroke = Api.CreateStroke(0, Api.CreateNoFill());
+let shape = worksheet.AddShape("flowChartOnlineStorage", 60 * 36000, 50 * 36000, fill, stroke, 0, 2 * 36000, 0, 3 * 36000);
+let content = shape.GetContent();
+content.RemoveAllElements();
+shape.SetVerticalTextAlign("bottom");
+let paragraph = Api.CreateParagraph();
+paragraph.SetJc("left");
+paragraph.AddText("This is a sample text with paddings set to it. ");
+paragraph.AddText("Left: 2cm, Top: 0.5cm, Right: 0.5cm, Bottom: 0.3cm");
+shape.SetPaddings(20 * 36000, 5 * 36000, 5 * 36000, 3 * 36000);
+content.Push(paragraph);
+```

@@ -1,0 +1,50 @@
+# AddPath
+
+Adds a new path to the current geometry.
+
+## Syntax
+
+```javascript
+expression.AddPath();
+```
+
+`expression` - A variable that represents a [ApiGeometry](../ApiGeometry.md) class.
+
+## Parameters
+
+This method doesn't have any parameters.
+
+## Returns
+
+[ApiPath](../../ApiPath/ApiPath.md) \| null
+
+## Example
+
+Create a custom shape and add it to a slide. Applies custom geometry with specific fill and stroke properties.
+
+```javascript editor-pptx
+// How can I add the path using a geometry in a presentation?
+
+// Add the path for a geometry in a presentation.
+
+let presentation = Api.GetPresentation();
+let slide = presentation.GetSlideByIndex(0);
+let customGeometry = Api.CreateCustomGeometry();
+let path = customGeometry.AddPath();
+path.SetWidth(100 * 36000);
+path.SetHeight(100 * 36000);
+path.SetStroke(true);
+path.SetFill("norm");
+path.MoveTo(50 * 36000, 0);
+path.LineTo(70 * 36000, 45 * 36000);
+path.LineTo(55 * 36000, 70 * 36000);
+path.LineTo(100 * 36000, 100 * 36000);
+path.LineTo(0, 100 * 36000);
+path.Close();
+let fill = Api.CreateSolidFill(Api.RGB(100, 150, 200));
+let stroke = Api.CreateStroke(36000, Api.CreateSolidFill(Api.RGB(50, 75, 100)));
+let shape = Api.CreateShape("rect", 100 * 36000, 100 * 36000, fill, stroke);
+shape.SetGeometry(customGeometry);
+shape.SetPosition(2000000, 1000000);
+slide.AddObject(shape);
+```

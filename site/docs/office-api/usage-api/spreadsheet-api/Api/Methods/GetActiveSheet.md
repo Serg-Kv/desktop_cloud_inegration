@@ -1,0 +1,35 @@
+# GetActiveSheet
+
+Returns an object that represents the active sheet.
+
+## Syntax
+
+```javascript
+expression.GetActiveSheet();
+```
+
+`expression` - A variable that represents a [Api](../Api.md) class.
+
+## Parameters
+
+This method doesn't have any parameters.
+
+## Returns
+
+[ApiWorksheet](../../ApiWorksheet/ApiWorksheet.md)
+
+## Example
+
+Get an object that represents the active sheet in a spreadsheet.
+
+```javascript editor-xlsx
+// How to get an active sheet object in a spreadsheet.
+
+// Get active sheet for an editor in a spreadsheet.
+
+let worksheet = Api.GetActiveSheet();
+worksheet.GetRange("B1").SetValue("2");
+worksheet.GetRange("B2").SetValue("2");
+worksheet.GetRange("A3").SetValue("2x2=");
+worksheet.GetRange("B3").SetValue("=B1*B2");
+```

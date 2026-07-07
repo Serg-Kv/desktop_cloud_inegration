@@ -1,0 +1,51 @@
+# Close
+
+Closes the current path.
+
+## Syntax
+
+```javascript
+expression.Close();
+```
+
+`expression` - A variable that represents a [ApiPath](../ApiPath.md) class.
+
+## Parameters
+
+This method doesn't have any parameters.
+
+## Returns
+
+This method doesn't return any data.
+
+## Example
+
+Create a custom shape and add it to a page. Applies custom geometry with specific fill and stroke properties.
+
+```javascript editor-pdf
+// How to close for a geometry path in a PDF document?
+
+// Close and display the result in a PDF document.
+
+const doc = Api.GetDocument();
+const page = doc.GetPage(0);
+
+let customGeometry = Api.CreateCustomGeometry();
+let path = customGeometry.AddPath();
+path.SetWidth(100 * 36000);
+path.SetHeight(100 * 36000);
+path.SetStroke(true);
+path.SetFill("norm");
+path.MoveTo(50 * 36000, 0);
+path.LineTo(70 * 36000, 45 * 36000);
+path.LineTo(55 * 36000, 70 * 36000);
+path.LineTo(100 * 36000, 100 * 36000);
+path.LineTo(0, 100 * 36000);
+path.Close();
+let fill = Api.CreateSolidFill(Api.RGB(100, 150, 200));
+let stroke = Api.CreateStroke(36000, Api.CreateSolidFill(Api.RGB(50, 75, 100)));
+let shape = Api.CreateShape("rect", 100 * 36000, 100 * 36000, fill, stroke);
+shape.SetGeometry(customGeometry);
+shape.SetPosition(2000000, 1000000);
+page.AddObject(shape);
+```

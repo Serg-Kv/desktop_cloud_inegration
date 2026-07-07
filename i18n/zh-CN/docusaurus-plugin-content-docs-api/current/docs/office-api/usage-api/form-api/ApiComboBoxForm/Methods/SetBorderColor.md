@@ -1,0 +1,21 @@
+# SetBorderColor
+
+设置当前表单的边框颜色。
+
+继承自 [ApiFormBase.SetBorderColor](../../ApiFormBase/Methods/SetBorderColor.md)。
+
+## 示例
+
+为表单设置边框颜色。
+
+```javascript editor-forms
+// Apply an orange border (RGB: 255, 111, 61) to highlight the date form form visually.
+
+// Define the border color of the date form.
+
+let doc = Api.GetDocument();
+let textForm = Api.CreateTextForm({"key": "Personal information", "tip": "Enter your first name", "required": true, "placeholder": "First name", "comb": true, "maxCharacters": 10, "cellWidth": 3, "multiLine": false, "autoFit": false});
+let paragraph = doc.GetElement(0);
+paragraph.AddElement(textForm);
+textForm.SetBorderColor(Api.HexColor('#FF6F3D'));
+```

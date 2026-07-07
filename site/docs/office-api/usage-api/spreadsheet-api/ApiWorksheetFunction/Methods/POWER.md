@@ -1,0 +1,36 @@
+# POWER
+
+Returns the result of a number raised to a power.
+
+## Syntax
+
+```javascript
+expression.POWER(arg1, arg2);
+```
+
+`expression` - A variable that represents a [ApiWorksheetFunction](../ApiWorksheetFunction.md) class.
+
+## Parameters
+
+| **Name** | **Required/Optional** | **Data type** | **Default** | **Description** |
+| ------------- | ------------- | ------------- | ------------- | ------------- |
+| arg1 | Required | [ApiRange](../../ApiRange/ApiRange.md) \| [ApiName](../../ApiName/ApiName.md) \| number |  | The base number. It can be any real number. |
+| arg2 | Required | [ApiRange](../../ApiRange/ApiRange.md) \| [ApiName](../../ApiName/ApiName.md) \| number |  | The exponent to which the base number is raised. |
+
+## Returns
+
+number
+
+## Example
+
+Return the result of a number raised to a power in a spreadsheet.
+
+```javascript editor-xlsx
+// How to raise a number to a power in a spreadsheet.
+
+// Use a function to calculate the result after raising a number to the power in a spreadsheet.
+
+let worksheet = Api.GetActiveSheet();
+let func = Api.WorksheetFunction;
+worksheet.GetRange("A1").SetValue(func.POWER(23, 4));
+```

@@ -1,0 +1,41 @@
+# CreateGradientStop
+
+Creates a gradient stop used for different types of gradients.
+
+## Syntax
+
+```javascript
+expression.CreateGradientStop(color, pos);
+```
+
+`expression` - A variable that represents a [Api](../Api.md) class.
+
+## Parameters
+
+| **Name** | **Required/Optional** | **Data type** | **Default** | **Description** |
+| ------------- | ------------- | ------------- | ------------- | ------------- |
+| color | Required | [ApiColor](../../ApiColor/ApiColor.md) |  | The color used for the gradient stop. |
+| pos | Required | [PositivePercentage](../../Enumeration/PositivePercentage.md) |  | The position of the gradient stop measured in 1000th of percent. |
+
+## Returns
+
+[ApiGradientStop](../../ApiGradientStop/ApiGradientStop.md)
+
+## Example
+
+Create a gradient stop used for different types of gradients in a document.
+
+```javascript editor-docx
+// Create two gradient stops of the specified RGB colors, create a linear gradient fill with them, and use it to create a shape in the current document.
+
+// How to create the gradient stop objects for the linear gradient fill in a document.
+
+let doc = Api.GetDocument();
+let paragraph = doc.GetElement(0);
+let gs1 = Api.CreateGradientStop(Api.RGB(255, 213, 191), 0);
+let gs2 = Api.CreateGradientStop(Api.RGB(255, 111, 61), 100000);
+let fill = Api.CreateLinearGradientFill([gs1, gs2], 5400000);
+let stroke = Api.CreateStroke(0, Api.CreateNoFill());
+let shape = Api.CreateShape("rect", 5930900, 395605, fill, stroke);
+paragraph.AddDrawing(shape);
+```

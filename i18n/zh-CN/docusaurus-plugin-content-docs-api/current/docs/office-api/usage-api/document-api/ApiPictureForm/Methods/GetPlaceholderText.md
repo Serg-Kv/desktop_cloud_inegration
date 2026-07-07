@@ -1,0 +1,25 @@
+# GetPlaceholderText
+
+返回当前表单的占位符文本。
+
+继承自 [ApiFormBase.GetPlaceholderText](../../ApiFormBase/Methods/GetPlaceholderText.md)。
+
+## 示例
+
+获取文档中表单的占位符文本。
+
+```javascript editor-docx
+// How to get the placeholder text of a text form.
+
+// Retrieve the placeholder text of a created text form and display it.
+
+let doc = Api.GetDocument();
+let textForm = Api.CreateTextForm({"key": "Personal information", "tip": "Enter your first name", "required": true, "comb": true, "maxCharacters": 10, "cellWidth": 3, "multiLine": false, "autoFit": false});
+let paragraph = doc.GetElement(0);
+paragraph.AddElement(textForm);
+textForm.SetPlaceholderText("First name");
+let placeholderText = textForm.GetPlaceholderText();
+paragraph = Api.CreateParagraph();
+paragraph.AddText("Placeholder text: " + placeholderText);
+doc.Push(paragraph);
+```
