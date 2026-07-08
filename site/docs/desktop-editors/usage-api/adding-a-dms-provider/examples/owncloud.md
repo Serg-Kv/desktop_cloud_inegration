@@ -34,7 +34,7 @@ import TabItem from '@theme/TabItem';
 1. Launch ONLYOFFICE Desktop Editors.
 2. Click **+** next to **Clouds** and choose **ownCloud**.
 3. Enter the ownCloud server URL.
-4. Click **Connect now** and sign in in the embedded browser.
+4. Click **Connect now** and sign in to the embedded browser.
 5. After the login succeeds, the ownCloud file area appears under **Clouds**.
 
 ## Configuration
@@ -65,25 +65,25 @@ The provider folder contains a `config.json` file and an `assets/` subfolder wit
 
 ```json
 {
-    "provider": "owncloud",
-    "name": "ownCloud",
-    "check": {
-        "url": "status.php"
+  "provider": "owncloud",
+  "name": "ownCloud",
+  "check": {
+    "url": "status.php"
+  },
+  "editorPage": "/apps/onlyoffice/",
+  "startPage": "/",
+  "cryptoSupport": "true",
+  "order": 3,
+  "icons": {
+    "themeLight": {
+      "connectionsList": "./assets/listicon.svg",
+      "buttonLogo": "./assets/buttonlogo.svg"
     },
-    "editorPage": "/apps/onlyoffice/",
-    "startPage": "/",
-    "cryptoSupport": "true",
-    "order": 3,
-    "icons": {
-        "themeLight":{
-            "connectionsList": "./assets/listicon.svg",
-            "buttonLogo": "./assets/buttonlogo.svg"
-        },
-        "themeDark": {
-            "connectionsList": "./assets/listicon_dark.svg",
-            "buttonLogo": "./assets/buttonlogo_dark.svg"
-        }
+    "themeDark": {
+      "connectionsList": "./assets/listicon_dark.svg",
+      "buttonLogo": "./assets/buttonlogo_dark.svg"
     }
+  }
 }
 ```
 

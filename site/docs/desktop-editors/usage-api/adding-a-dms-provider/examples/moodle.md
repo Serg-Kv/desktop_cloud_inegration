@@ -67,25 +67,25 @@ The provider folder contains a `config.json` file and an `assets/` subfolder wit
 
 ```json
 {
-    "provider": "moodle",
-    "name": "Moodle",
-    "check": {
-        "url": "/admin/cli/checks.php"
+  "provider": "moodle",
+  "name": "Moodle",
+  "check": {
+    "url": "/admin/cli/checks.php"
+  },
+  "editorPage": "/mod/onlyofficeeditor/view.php",
+  "editorFrameSize": "finite",
+  "cryptoSupport": "true",
+  "order": 4,
+  "icons": {
+    "themeLight": {
+      "connectionsList": "./assets/listicon.svg",
+      "buttonLogo": "./assets/buttonlogo.svg"
     },
-    "editorPage": "/mod/onlyofficeeditor/view.php",
-    "editorFrameSize": "finite",
-    "cryptoSupport": "true",
-    "order": 4,
-    "icons": {
-        "themeLight":{
-            "connectionsList": "./assets/listicon.svg",
-            "buttonLogo": "./assets/buttonlogo.svg"
-        },
-        "themeDark": {
-            "connectionsList": "./assets/listicon_dark.svg",
-            "buttonLogo": "./assets/buttonlogo_dark.svg"
-        }
+    "themeDark": {
+      "connectionsList": "./assets/listicon_dark.svg",
+      "buttonLogo": "./assets/buttonlogo_dark.svg"
     }
+  }
 }
 ```
 
@@ -93,7 +93,7 @@ The provider folder contains a `config.json` file and an `assets/` subfolder wit
 |---|---|---|
 | `check.url` | `/admin/cli/checks.php` | Checks that the target Moodle installation is reachable before the connection is stored. |
 | `editorPage` | `/mod/onlyofficeeditor/view.php` | Identifies the Moodle ONLYOFFICE activity page as a document page. |
-| `editorFrameSize` | `"finite"` | Present in the shipped provider config for Moodle. Public Desktop Editors docs do not yet describe this flag in detail. |
+| `editorFrameSize` | `"finite"` | Limits the editor frame size instead of allowing it to expand and fill the entire window. |
 | `cryptoSupport` | `"true"` | Enables end-to-end encryption support for this provider. |
 | `order` | `4` | Defines the provider position in the connection dialog. |
 
@@ -105,7 +105,7 @@ The current distribution ships the following icon files in `assets/`: `listicon.
 
 1. When the user adds a Moodle portal, Desktop Editors sends a `GET` request to `{server_url}/admin/cli/checks.php`.
 2. If the check succeeds, the app opens the Moodle portal in the embedded browser and the user signs in normally.
-3. Once the user reaches Moodle pages that should appear under **Clouds**, the integration can call `portal:login` with the `moodle` provider id.
+3. After authentication, the Moodle integration can call `portal:login` with the `moodle` provider id.
 4. When the user opens an ONLYOFFICE document activity and the route matches `/mod/onlyofficeeditor/view.php`, Desktop Editors treats that page as an editor entry point and opens the file natively or handles `open:document` if the plugin calls it explicitly.
 5. The actual document editing session is still served by ONLYOFFICE Docs configured in Moodle. When the updated file state needs to be reflected in the course page, the integration can call `window.DesktopUpdateFile()`.
 6. On disconnect, the portal should call `portal:logout` so the Moodle connection is removed from Desktop Editors.

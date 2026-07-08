@@ -19,7 +19,7 @@ import TabItem from '@theme/TabItem';
 ## Prerequisites
 
 - ONLYOFFICE Desktop Editors **9.4.0** or later.
-- An accessible ONLYOFFICE portal URL with the Files module enabled.
+- An accessible ONLYOFFICE portal URL.
 - A user account that can sign in to the portal and open files.
 - If you use an on-premises deployment, make sure HTTPS and the portal API are reachable from the desktop app.
 
@@ -60,24 +60,24 @@ The provider folder contains a `config.json` file and an `assets/` subfolder wit
 
 ```json
 {
-    "provider": "onlyoffice",
-    "name" : "ONLYOFFICE",
-    "check" : {
-        "url":"/api/2.0/capabilities"
+  "provider": "onlyoffice",
+  "name": "ONLYOFFICE",
+  "check": {
+    "url": "/api/2.0/capabilities"
+  },
+  "editorPage": "regex:(\/products\/files\/doceditor.aspx)|(\/doceditor)",
+  "startPage": "/Products/Files/",
+  "cryptoSupport": "true",
+  "icons": {
+    "themeLight": {
+      "connectionsList": "./assets/listicon.svg",
+      "buttonLogo": "./assets/buttonlogo.svg"
     },
-    "editorPage" : "regex:(\/products\/files\/doceditor.aspx)|(\/doceditor)",
-    "startPage": "/Products/Files/",
-    "cryptoSupport" : "true",
-    "icons": {
-        "themeLight":{
-            "connectionsList": "./assets/listicon.svg",
-            "buttonLogo": "./assets/buttonlogo.svg"
-        },
-        "themeDark": {
-            "connectionsList": "./assets/listicon_dark.svg",
-            "buttonLogo": "./assets/buttonlogo_dark.svg"
-        }
+    "themeDark": {
+      "connectionsList": "./assets/listicon_dark.svg",
+      "buttonLogo": "./assets/buttonlogo_dark.svg"
     }
+  }
 }
 ```
 

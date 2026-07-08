@@ -67,25 +67,25 @@ The provider folder contains a `config.json` file and an `assets/` subfolder wit
 
 ```json
 {
-    "provider": "seafile",
-    "name": "Seafile",
-    "check": {
-        "url": "/api2/server-info/"
+  "provider": "seafile",
+  "name": "Seafile",
+  "check": {
+    "url": "/api2/server-info/"
+  },
+  "editorPage": "regex:\/lib\/(?:[\w-]&#123;32,&#125;)\/file\/.*\.(docx|pptx|xlsx|doc|ppt|xls|odt|fodt|odp|fodp|fods)",
+  "editorFrameSize": "finite",
+  "cryptoSupport": "true",
+  "order": 7,
+  "icons": {
+    "themeLight": {
+      "connectionsList": "./assets/listicon.svg",
+      "buttonLogo": "./assets/buttonlogo.svg"
     },
-    "editorPage": "regex:\/lib\/(?:[\w-]&#123;32,&#125;)\/file\/.*\.(docx|pptx|xlsx|doc|ppt|xls|odt|fodt|odp|fodp|fods)",
-    "editorFrameSize": "finite",
-    "cryptoSupport": "true",
-    "order": 7,
-    "icons": {
-        "themeLight":{
-            "connectionsList": "./assets/listicon.svg",
-            "buttonLogo": "./assets/buttonlogo.svg"
-        },
-        "themeDark": {
-            "connectionsList": "./assets/listicon_dark.svg",
-            "buttonLogo": "./assets/buttonlogo_dark.svg"
-        }
+    "themeDark": {
+      "connectionsList": "./assets/listicon_dark.svg",
+      "buttonLogo": "./assets/buttonlogo_dark.svg"
     }
+  }
 }
 ```
 
@@ -93,7 +93,7 @@ The provider folder contains a `config.json` file and an `assets/` subfolder wit
 |---|---|---|
 | `check.url` | `/api2/server-info/` | Checks that the target Seafile instance is reachable and responds like a Seafile server. |
 | `editorPage` | See the `config.json` example above. | Matches the Seafile file routes that should be handled by the native editors. |
-| `editorFrameSize` | `"finite"` | Present in the shipped Seafile provider config. Public Desktop Editors docs do not yet formally document this flag. |
+| `editorFrameSize` | `"finite"` | Limits the editor frame size instead of allowing it to expand and fill the entire window. |
 | `cryptoSupport` | `"true"` | Enables end-to-end encryption support for this provider. |
 | `order` | `7` | Defines the provider position in the connection dialog. |
 

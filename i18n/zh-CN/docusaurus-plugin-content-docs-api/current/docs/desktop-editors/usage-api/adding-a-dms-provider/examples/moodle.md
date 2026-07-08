@@ -67,25 +67,25 @@ import TabItem from '@theme/TabItem';
 
 ```json
 {
-    "provider": "moodle",
-    "name": "Moodle",
-    "check": {
-        "url": "/admin/cli/checks.php"
+  "provider": "moodle",
+  "name": "Moodle",
+  "check": {
+    "url": "/admin/cli/checks.php"
+  },
+  "editorPage": "/mod/onlyofficeeditor/view.php",
+  "editorFrameSize": "finite",
+  "cryptoSupport": "true",
+  "order": 4,
+  "icons": {
+    "themeLight": {
+      "connectionsList": "./assets/listicon.svg",
+      "buttonLogo": "./assets/buttonlogo.svg"
     },
-    "editorPage": "/mod/onlyofficeeditor/view.php",
-    "editorFrameSize": "finite",
-    "cryptoSupport": "true",
-    "order": 4,
-    "icons": {
-        "themeLight":{
-            "connectionsList": "./assets/listicon.svg",
-            "buttonLogo": "./assets/buttonlogo.svg"
-        },
-        "themeDark": {
-            "connectionsList": "./assets/listicon_dark.svg",
-            "buttonLogo": "./assets/buttonlogo_dark.svg"
-        }
+    "themeDark": {
+      "connectionsList": "./assets/listicon_dark.svg",
+      "buttonLogo": "./assets/buttonlogo_dark.svg"
     }
+  }
 }
 ```
 
@@ -93,7 +93,7 @@ import TabItem from '@theme/TabItem';
 |---|---|---|
 | `check.url` | `/admin/cli/checks.php` | 在保存连接之前，检查目标 Moodle 安装是否可访问。 |
 | `editorPage` | `/mod/onlyofficeeditor/view.php` | 将 Moodle 的 ONLYOFFICE 活动页面识别为文档页面。 |
-| `editorFrameSize` | `"finite"` | 该参数出现在当前发版的 Moodle 提供程序配置中，但公开的 Desktop Editors 文档尚未对其行为做详细说明。 |
+| `editorFrameSize` | `"finite"` | 限制编辑器框架的尺寸，而不是让其扩展并填满整个窗口。 |
 | `cryptoSupport` | `"true"` | 为该提供程序启用端到端加密支持。 |
 | `order` | `4` | 定义该提供程序在连接对话框中的显示顺序。 |
 
@@ -105,7 +105,7 @@ import TabItem from '@theme/TabItem';
 
 1. 当用户添加 Moodle 门户时，Desktop Editors 会向 `{server_url}/admin/cli/checks.php` 发送 `GET` 请求。
 2. 如果检测成功，应用会在嵌入式浏览器中打开 Moodle 门户，用户按正常流程登录。
-3. 当用户进入应该显示在 **Clouds** 下的 Moodle 页面后，集成可以使用 `moodle` 这个 provider id 调用 `portal:login`。
+3. 认证完成后，Moodle 集成可以使用 `moodle` 这个 provider id 调用 `portal:login`。
 4. 当用户打开 ONLYOFFICE 文档活动，且路由匹配 `/mod/onlyofficeeditor/view.php` 时，Desktop Editors 会将该页面视为编辑器入口，并在本地打开文件；如果插件显式调用 `open:document`，Desktop Editors 也会处理该调用。
 5. 实际的文档编辑会话仍由 Moodle 中配置的 ONLYOFFICE Docs 提供。如果需要把更新后的文件状态反映到课程页面中，集成可以调用 `window.DesktopUpdateFile()`。
 6. 断开连接时，门户应调用 `portal:logout`，这样 Moodle 连接会从 Desktop Editors 中移除。

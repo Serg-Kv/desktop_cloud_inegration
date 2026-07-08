@@ -19,7 +19,7 @@ import TabItem from '@theme/TabItem';
 ## 前提条件
 
 - ONLYOFFICE Desktop Editors **9.4.0** 或更高版本。
-- 可访问的 ONLYOFFICE 门户 URL，并且启用了 Files 模块。
+- 可访问的 ONLYOFFICE 门户 URL。
 - 能够登录门户并打开文件的用户账户。
 - 如果使用本地部署，请确保桌面应用能够访问 HTTPS 和门户 API。
 
@@ -60,24 +60,24 @@ import TabItem from '@theme/TabItem';
 
 ```json
 {
-    "provider": "onlyoffice",
-    "name" : "ONLYOFFICE",
-    "check" : {
-        "url":"/api/2.0/capabilities"
+  "provider": "onlyoffice",
+  "name": "ONLYOFFICE",
+  "check": {
+    "url": "/api/2.0/capabilities"
+  },
+  "editorPage": "regex:(\/products\/files\/doceditor.aspx)|(\/doceditor)",
+  "startPage": "/Products/Files/",
+  "cryptoSupport": "true",
+  "icons": {
+    "themeLight": {
+      "connectionsList": "./assets/listicon.svg",
+      "buttonLogo": "./assets/buttonlogo.svg"
     },
-    "editorPage" : "regex:(\/products\/files\/doceditor.aspx)|(\/doceditor)",
-    "startPage": "/Products/Files/",
-    "cryptoSupport" : "true",
-    "icons": {
-        "themeLight":{
-            "connectionsList": "./assets/listicon.svg",
-            "buttonLogo": "./assets/buttonlogo.svg"
-        },
-        "themeDark": {
-            "connectionsList": "./assets/listicon_dark.svg",
-            "buttonLogo": "./assets/buttonlogo_dark.svg"
-        }
+    "themeDark": {
+      "connectionsList": "./assets/listicon_dark.svg",
+      "buttonLogo": "./assets/buttonlogo_dark.svg"
     }
+  }
 }
 ```
 
